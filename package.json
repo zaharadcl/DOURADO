@@ -1,0 +1,15 @@
+{
+  "name": "salas-estudo",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev:api": "bun --watch apps/api/src/index.ts",
+    "dev:web": "bun --cwd apps/web run dev",
+    "dev": "concurrently -n API,WEB -c magenta,cyan \"bun run dev:api\" \"bun run dev:web\"",
+    "typecheck": "bun --cwd apps/api run typecheck && bun --cwd apps/web run typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.0"
+  }
+}
